@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Builds assets/header.svg, the animated profile header.
+"""Builds assets/header.svg, the profile header.
 
-A topographic map of a mountain (real contour lines from a height field), a dotted hiking
-trail climbing to the summit and a soft light pulse rolling out from the peak. The motion is
-limited to the map so the text stays still and easy to read. Pure SVG + CSS animation, which
-GitHub plays inside README images. Fonts are subset and embedded so the text looks the same everywhere.
+Name and role on the left, topographic contour lines (real contours from a height field)
+on the right. The lines draw themselves once when the image loads and then stay still.
+Pure SVG + CSS animation, which GitHub plays inside README images. Fonts are subset and
+embedded so the text looks the same everywhere.
 
 Usage: python .github/scripts/build_header.py <fonts_dir>
-       fonts_dir holds unbounded.woff2, jakarta.woff2 and mono.woff2 (latin, variable)
+       fonts_dir holds inter.woff2 and mono.woff2 (latin, variable)
 Requires: pip install fonttools brotli numpy scikit-image
 """
 import base64
@@ -23,13 +23,13 @@ from skimage import measure
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = Path(sys.argv[1])
-W, H = 1280, 360
+W, H = 1280, 320
 CHARS = "".join(chr(c) for c in range(32, 127)) + "—·°′’↗"
 
-BG = "#0a0609"
-INK = "#f8f0f5"
-PINK = "#f472b6"
-DEEP = "#db2777"
+BG = "#14181d"
+INK = "#eceff2"
+LINE = "#8f9dab"
+ACCENT = "#e6b981"
 
 
 def font_b64(name: str) -> str:
@@ -46,7 +46,7 @@ def font_b64(name: str) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
-U, J, M = font_b64("unbounded.woff2"), font_b64("jakarta.woff2"), font_b64("mono.woff2")
+I, M = font_b64("inter.woff2"), font_b64("mono.woff2")
 
 
 def catmull(p: np.ndarray, closed: bool) -> str:
@@ -63,7 +63,7 @@ def catmull(p: np.ndarray, closed: bool) -> str:
 
 
 # ---------------------------------------------------------------- terrain
-PX, PY = 1000, 172  # summit
+PX, PY = 1000, 150  # summit
 X0, X1, Y0, Y1 = 520, W + 40, -40, H + 40
 STEP = 4
 gx, gy = np.meshgrid(np.arange(X0, X1, STEP), np.arange(Y0, Y1, STEP))
@@ -90,7 +90,7 @@ for k, amp in ((0.012, 0.05), (0.025, 0.025)):
     z += amp * (np.sin(gx * k + ph[0]) * np.cos(gy * k * 1.3 + ph[1]) + np.sin((gx + gy) * k * 0.7 + ph[2]))
 
 LEVELS = np.linspace(0.12, 0.98, 15)
-paths, contours, highlights = [], [], []
+paths, contours = [], []
 for li, lev in enumerate(LEVELS):
     t = li / (len(LEVELS) - 1)
     major = li % 4 == 0
@@ -106,123 +106,50 @@ for li, lev in enumerate(LEVELS):
         if len(p) < 3:
             continue
         d = catmull(p, closed)
-        op = 0.16 + 0.34 * t + (0.12 if major else 0)
+        op = 0.14 + 0.30 * t + (0.14 if major else 0)
         sw = 1.4 if major else 0.9
         L = int(length) + 20
-        # each contour is defined once and drawn twice: the line itself, and a bright copy
-        # that only shows where the pulse from the summit passes
         pid = f"p{len(paths)}"
         paths.append(f'<path id="{pid}" d="{d}"/>')
         contours.append(
             f'<use href="#{pid}" class="c" stroke-width="{sw}" stroke-opacity="{op:.2f}" '
             f'style="stroke-dasharray:{L};stroke-dashoffset:{L};animation-delay:{0.15 + (1 - t) * 0.9:.2f}s"/>'
         )
-        highlights.append(f'<use href="#{pid}" stroke-width="{sw + 0.6}"/>')
-
-# hiking trail: from the bottom edge, switchbacks up to the summit
-trail_d = catmull(np.array([(700, 420), (742, 372), (812, 352), (850, 318), (822, 286), (880, 262), (938, 250),
-                            (918, 222), (962, 206), (PX, PY + 6)], dtype=float), False)
-
-TX, TY = 64, 266
-ROLE = "Go backends, React interfaces and applied AI"
 
 css = f"""
-@font-face{{font-family:U;src:url(data:font/woff2;base64,{U}) format('woff2');font-weight:200 900}}
-@font-face{{font-family:J;src:url(data:font/woff2;base64,{J}) format('woff2');font-weight:200 800}}
+@font-face{{font-family:I;src:url(data:font/woff2;base64,{I}) format('woff2');font-weight:100 900}}
 @font-face{{font-family:M;src:url(data:font/woff2;base64,{M}) format('woff2');font-weight:100 800}}
-text{{white-space:pre}}
-.k{{font:500 12px M;letter-spacing:.3em;fill:{INK};fill-opacity:.55}}
-.name{{font:800 56px U;letter-spacing:-1px;fill:{INK}}}
-.name2{{font:800 56px U;letter-spacing:-1px}}
-.role{{font:600 21px J;fill:{INK};fill-opacity:.92}}
-.meta{{font:500 15px J;fill:{INK};fill-opacity:.55}}
-.pill{{font:500 14px M;fill:{INK}}}
-.tiny{{font:500 10px M;letter-spacing:.08em;fill:{INK};fill-opacity:.45}}
-.coord{{font:500 11px M;letter-spacing:.14em;fill:{INK};fill-opacity:.7}}
-.c{{fill:none;stroke:{PINK};stroke-linecap:round;animation:draw 2.6s cubic-bezier(.3,.6,.2,1) forwards}}
+.name{{font:650 62px I;letter-spacing:-.035em;fill:{INK}}}
+.role{{font:500 23px I;letter-spacing:-.01em;fill:{INK};fill-opacity:.86}}
+.meta{{font:400 17px I;fill:{INK};fill-opacity:.6}}
+.place{{font:400 13px M;fill:{INK};fill-opacity:.75}}
+.c{{fill:none;stroke:{LINE};stroke-linecap:round;animation:draw 2.6s cubic-bezier(.3,.6,.2,1) forwards}}
 @keyframes draw{{to{{stroke-dashoffset:0}}}}
-.ping{{transform-origin:{PX}px {PY}px;animation:ping 5.5s cubic-bezier(.15,.6,.35,1) 2.4s infinite both}}
-@keyframes ping{{0%{{transform:scale(0);opacity:1}}75%{{opacity:1}}100%{{transform:scale(1);opacity:0}}}}
-.trail{{stroke-dasharray:1 9;animation:walk 1.4s linear infinite}}
-@keyframes walk{{to{{stroke-dashoffset:-20}}}}
-.trailin{{stroke-dasharray:900;stroke-dashoffset:900;animation:drawt 2.4s .9s ease-out forwards}}
-@keyframes drawt{{to{{stroke-dashoffset:0}}}}
-.aur1{{animation:a1 16s ease-in-out infinite alternate}}
-.aur2{{animation:a2 21s ease-in-out infinite alternate}}
-@keyframes a1{{to{{transform:translate(-120px,40px)}}}}
-@keyframes a2{{to{{transform:translate(90px,-50px)}}}}
-.up{{animation:up 1s cubic-bezier(.2,.9,.2,1) both}}
-@keyframes up{{from{{transform:translateY(72px)}}to{{transform:none}}}}
-.fade{{animation:fade 1s ease both}}
+.fade{{animation:fade .9s ease both}}
 @keyframes fade{{from{{opacity:0}}}}
-.dash{{transform-box:fill-box;transform-origin:left;animation:grow .9s .15s cubic-bezier(.2,.8,.2,1) both}}
-@keyframes grow{{from{{transform:scaleX(0)}}}}
-.pulse{{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}}
-@keyframes pulse{{from{{transform:scale(1);opacity:.7}}to{{transform:scale(3.2);opacity:0}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.c{{stroke-dashoffset:0!important}}.trailin{{stroke-dashoffset:0}}.ping{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.c{{stroke-dashoffset:0!important}}}}
 """
 
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">Akhmad Noval Annur</title>
-<desc id="d">Full-stack developer working on Go backends, React interfaces and applied AI. Informatics student at Telkom University Purwokerto. Portfolio: novala.my.id</desc>
+<desc id="d">Full-stack developer working on Go backends, React interfaces and applied AI. Informatics student at Telkom University Purwokerto.</desc>
 <defs>
 <style>{css}</style>
-<clipPath id="frame"><rect width="{W}" height="{H}" rx="20"/></clipPath>
-<clipPath id="n1"><rect x="0" y="86" width="{W}" height="70"/></clipPath>
-<clipPath id="n2"><rect x="0" y="156" width="{W}" height="72"/></clipPath>
-<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="{INK}" fill-opacity=".09"/></pattern>
-<linearGradient id="fadeL" x1="0" x2="1"><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff"/></linearGradient>
+<clipPath id="frame"><rect width="{W}" height="{H}" rx="16"/></clipPath>
+<linearGradient id="fadeL" x1="0" x2="1"><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff"/></linearGradient>
 <mask id="mapmask"><rect width="{W}" height="{H}" fill="url(#fadeL)"/></mask>
-<linearGradient id="nameg" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="420" y2="0">
-  <stop offset="0" stop-color="{DEEP}"/><stop offset="1" stop-color="{PINK}"/>
-</linearGradient>
-<radialGradient id="ring" cx="{PX}" cy="{PY}" r="560" gradientUnits="userSpaceOnUse">
-  <stop offset=".80" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-</radialGradient>
-<mask id="pingmask"><circle class="ping" cx="{PX}" cy="{PY}" r="560" fill="url(#ring)"/></mask>
-<radialGradient id="glow1"><stop offset="0" stop-color="{DEEP}" stop-opacity=".36"/><stop offset="1" stop-color="{DEEP}" stop-opacity="0"/></radialGradient>
-<radialGradient id="glow2"><stop offset="0" stop-color="#9d174d" stop-opacity=".4"/><stop offset="1" stop-color="#9d174d" stop-opacity="0"/></radialGradient>
 {"".join(paths)}
 </defs>
 <g clip-path="url(#frame)">
 <rect width="{W}" height="{H}" fill="{BG}"/>
-<g class="aur1"><ellipse cx="1040" cy="150" rx="420" ry="300" fill="url(#glow1)"/></g>
-<g class="aur2"><ellipse cx="1220" cy="360" rx="320" ry="220" fill="url(#glow2)"/></g>
-<rect width="{W}" height="{H}" fill="url(#dots)" mask="url(#mapmask)"/>
-
-<g mask="url(#mapmask)">
-  <g>{"".join(contours)}</g>
-  <g mask="url(#pingmask)" fill="none" stroke="#ffd6ea" stroke-linecap="round">{"".join(highlights)}</g>
-  <path class="trailin" d="{trail_d}" fill="none" stroke="{INK}" stroke-opacity=".12" stroke-width="5" stroke-linecap="round"/>
-  <g class="fade" style="animation-delay:2.2s"><path class="trail" d="{trail_d}" fill="none" stroke="#fde7f2" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/></g>
+<g mask="url(#mapmask)">{"".join(contours)}</g>
+<g class="fade" style="animation-delay:1.2s">
+  <circle cx="{PX}" cy="{PY}" r="5" fill="{ACCENT}"/>
+  <text class="place" x="{PX + 16}" y="{PY + 4.5}" stroke="{BG}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">Purwokerto, Indonesia</text>
 </g>
-
-<g class="fade" style="animation-delay:1.8s">
-  <circle cx="{PX}" cy="{PY}" r="3.5" fill="{PINK}"/><circle cx="{PX}" cy="{PY}" r="3.5" fill="{PINK}" class="pulse"/>
-  <path d="M{PX + 8} {PY - 9} L{PX + 46} {PY - 58} H{PX + 66}" fill="none" stroke="{INK}" stroke-opacity=".35"/>
-  <text class="coord" x="{PX + 72}" y="{PY - 54}">07°25′S 109°14′E</text>
-  <text class="tiny" x="{PX + 72}" y="{PY - 38}">PURWOKERTO, INDONESIA</text>
-</g>
-
-<g class="fade" style="animation-delay:.05s">
-  <rect class="dash" x="64" y="64" width="26" height="1.5" fill="{DEEP}"/>
-  <text class="k" x="102" y="69">FULL-STACK DEVELOPER</text>
-</g>
-<g clip-path="url(#n1)"><g class="up" style="animation-delay:.2s"><text class="name" x="60" y="146">AKHMAD NOVAL</text></g></g>
-<g clip-path="url(#n2)"><g class="up" style="animation-delay:.35s"><text class="name2" x="60" y="216" fill="url(#nameg)">ANNUR.</text></g></g>
-
-<g class="fade" style="animation-delay:1s">
-  <text class="role" x="{TX}" y="{TY}">{ROLE}</text>
-  <text class="meta" x="64" y="{TY + 34}">Informatics student at Telkom University Purwokerto</text>
-</g>
-
-<g class="fade" style="animation-delay:1.3s">
-  <rect x="1052" y="36" width="180" height="38" rx="19" fill="{BG}" fill-opacity=".55" stroke="{INK}" stroke-opacity=".16"/>
-  <circle cx="1074" cy="55" r="4" fill="{PINK}"/><circle cx="1074" cy="55" r="4" fill="{PINK}" class="pulse"/>
-  <text class="pill" x="1088" y="60">novala.my.id ↗</text>
-</g>
-
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="19.5" fill="none" stroke="{INK}" stroke-opacity=".08"/>
+<text class="name" x="61" y="140">Akhmad Noval Annur</text>
+<text class="role" x="64" y="190">Full-stack developer. Go backends, React interfaces, applied AI.</text>
+<text class="meta" x="64" y="224">Informatics student at Telkom University Purwokerto</text>
 </g>
 </svg>"""
 
