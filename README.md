@@ -12,7 +12,7 @@ I'm Noval, an Informatics student at Telkom University Purwokerto. I build web a
 
 Right now I'm focused on backend engineering in Go and on applying machine learning in real products.
 
-<a href="https://www.novala.my.id"><img src="./assets/portfolio/card.webp" width="100%" alt="The portfolio at novala.my.id, a scroll-driven site built around a sunrise photographed on a hike. Built with React, TypeScript, GSAP and Supabase." /></a>
+<a href="https://www.novala.my.id"><img src="./assets/portfolio/preview.webp" width="100%" alt="The portfolio at novala.my.id, a scroll-driven site built around a sunrise photographed on a hike. Built with React, TypeScript, GSAP and Supabase." /></a>
 
 ## Selected projects
 
