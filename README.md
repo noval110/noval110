@@ -1,106 +1,59 @@
-<a href="https://www.novala.my.id"><img src="./assets/header.svg" width="100%" alt="Akhmad Noval Annur — fullstack developer building React interfaces, Go backends and AI-powered tools. Informatics student at Telkom University Purwokerto." /></a>
+<a href="https://www.novala.my.id"><img src="./assets/header.svg" width="100%" alt="Akhmad Noval Annur, full-stack developer working on Go backends, React interfaces and applied AI. Informatics student at Telkom University Purwokerto." /></a>
 
 <div align="center">
 
-[Live portfolio](https://www.novala.my.id) · [Selected work](#selected-work) · [Toolkit](#toolkit) · [LinkedIn](https://www.linkedin.com/in/akhmad-noval-584025383) · [Email](mailto:novalahmadanur@gmail.com)
+[Portfolio](https://www.novala.my.id) · [LinkedIn](https://www.linkedin.com/in/akhmad-noval-584025383) · [Email](mailto:novalahmadanur@gmail.com)
 
 </div>
 
-<br/>
+## About
 
-<a id="portfolio"></a>
+I'm Noval, an Informatics student at Telkom University Purwokerto. I build web applications end to end: APIs in Go, data in PostgreSQL, interfaces in React, and a PyTorch model when the problem calls for one.
 
-<a href="https://www.novala.my.id"><img src="./assets/portfolio/card.webp" width="100%" alt="The portfolio at novala.my.id: a scroll-driven site built around a sunrise photographed on a hike, with a parallax hero, a hover lens, a 3D photo gallery and a live guestbook. Built with React, TypeScript, GSAP and Supabase." /></a>
+Right now I'm focused on backend engineering in Go and on applying machine learning in real products.
 
-<br/>
+<a href="https://www.novala.my.id"><img src="./assets/portfolio/card.webp" width="100%" alt="The portfolio at novala.my.id, a scroll-driven site built around a sunrise photographed on a hike. Built with React, TypeScript, GSAP and Supabase." /></a>
 
-### 01 / A LITTLE CONTEXT
+## Selected projects
 
-## I enjoy the space between *ideas* and *working software.*
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/noval110/footguard-AI"><img src="./assets/projects/footguard.webp" width="100%" alt="Landing page of FootGuard AI, published as DIA SCAN" /></a>
+<h3>FootGuard AI</h3>
+<p>Diabetic foot screening and monitoring, live as DIA SCAN. A U-Net model marks areas of concern on a foot photo, then a health worker reviews the result. It supports screening and does not diagnose.</p>
+<p><sub>Go · React · TypeScript · FastAPI · PyTorch · PostgreSQL</sub></p>
+<p><a href="https://footguard-ai.vercel.app/">Live demo</a> · <a href="https://github.com/noval110/footguard-AI">Source</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/noval110/ecolink"><img src="./assets/projects/ecolink.webp" width="100%" alt="Landing page of EcoLink with an Eco Passport preview" /></a>
+<h3>EcoLink</h3>
+<p>Connects residents, organisations and waste banks. Every deposit is verified by staff before it counts, and an image classifier recognises five types of waste. Built for UINIC 8.0 2026.</p>
+<p><sub>Go · React · FastAPI · PyTorch · PostgreSQL · Docker</sub></p>
+<p><a href="https://ecolink-sigma.vercel.app">Live demo</a> · <a href="https://github.com/noval110/ecolink">Source</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/noval110/skillmatch"><img src="./assets/projects/skillmatch.webp" width="100%" alt="Landing page of SkillMatch" /></a>
+<h3>SkillMatch</h3>
+<p>Helps students find teammates for competitions. Each match comes with a score out of 100 that shows how skills, role, availability, interests and experience contributed.</p>
+<p><sub>Go · React · PostgreSQL</sub></p>
+<p><a href="https://skillmatch-noval7.vercel.app/">Live demo</a> · <a href="https://github.com/noval110/skillmatch">Source</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/noval110/micro-sayur"><img src="./assets/projects/micro-sayur.webp" width="100%" alt="Micro-Sayur architecture: an Nginx gateway in front of Go services for users, payments, orders and products, with Redis, RabbitMQ, a notification service and PostgreSQL" /></a>
+<h3>Micro-Sayur</h3>
+<p>An online store for local food businesses, split into five Go services behind an Nginx gateway. Sessions live in Redis, and notifications are sent through RabbitMQ.</p>
+<p><sub>Go · React · PostgreSQL · Redis · RabbitMQ · Docker</sub></p>
+<p><a href="https://github.com/noval110/micro-sayur">Source</a></p>
+</td>
+</tr>
+</table>
 
-I'm **Noval**, an Informatics student at Telkom University Purwokerto, working across user interfaces, APIs, databases, and AI-assisted applications. I care about systems that are not just interesting to build, but genuinely useful to the people using them.
+## Toolkit
 
-Right now, my focus is on **full-stack engineering**, strengthening my backend skills with **Go**, and exploring **AI engineering** through practical projects.
-
-> Build thoughtfully. Keep learning. Ship things that work.
-
-<br/>
-
-<a id="selected-work"></a>
-
-### 02 / SELECTED WORK
-
-## Things I've been building
-
-<a href="https://github.com/noval110/footguard-AI"><img src="./assets/animated/footguard.gif" width="100%" alt="FootGuard AI project — healthcare technology" /></a>
-
-**[Explore FootGuard AI →](https://github.com/noval110/footguard-AI)** &nbsp;·&nbsp; [Live demo](https://footguard-ai.vercel.app/)
-
-AI-assisted diabetic foot screening and monitoring, connecting image analysis with a clinical review workflow. Designed as a support tool rather than a diagnosis system.
-
-`React` &nbsp; `Go` &nbsp; `FastAPI` &nbsp; `PyTorch` &nbsp; `PostgreSQL`
-
-<br/>
-
-<a href="https://github.com/noval110/ecolink"><img src="./assets/animated/ecolink.gif" width="100%" alt="EcoLink project — sustainable systems" /></a>
-
-**[Explore EcoLink →](https://github.com/noval110/ecolink)** &nbsp;·&nbsp; [Live demo](https://ecolink-sigma.vercel.app)
-
-Turning waste into impact: residents, waste banks and organisations connected through verified deposits, an AI waste classifier and a digital Eco Passport.
-
-`React` &nbsp; `Go` &nbsp; `PostgreSQL` &nbsp; `FastAPI` &nbsp; `PyTorch` &nbsp; `Docker`
-
-<br/>
-
-<a href="https://github.com/noval110/skillmatch"><img src="./assets/animated/skillmatch.gif" width="100%" alt="SkillMatch project — community learning" /></a>
-
-**[Explore SkillMatch →](https://github.com/noval110/skillmatch)** &nbsp;·&nbsp; [Live demo](https://skillmatch-noval7.vercel.app/)
-
-Find competition teammates without guessing: people are matched by skills, role, interests and experience, with a compatibility score.
-
-`React` &nbsp; `Go` &nbsp; `PostgreSQL`
-
-<br/>
-
-<a id="toolkit"></a>
-
-### 03 / TOOLKIT
-
-## The technologies behind the work
-
-| Area | What I work with |
-|:---|:---|
-| **Interface** | React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite |
-| **Backend** | Go, REST APIs, authentication, service integration |
-| **Data & AI** | PostgreSQL, Supabase, Python, FastAPI, PyTorch |
-| **Workflow** | Docker, Git, GitHub Actions, Vercel |
-
-<div align="center">
-<img src="https://skillicons.dev/icons?i=react,ts,js,tailwind,vite,go,python,postgres,supabase,docker,git,github&theme=dark" alt="Technology icons" />
-</div>
-
-<br/>
-
-<a id="activity"></a>
-
-### 04 / BUILD LOG
-
-## The work keeps moving
-
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/noval110/noval110/output/github-contribution-grid-snake-dark.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/noval110/noval110/output/github-contribution-grid-snake.svg"/>
-<img src="https://raw.githubusercontent.com/noval110/noval110/output/github-contribution-grid-snake.svg" width="100%" alt="Animated contribution activity" />
-</picture>
-
-<br/>
-
----
-
-<div align="center">
-
-`noval110` · **Curious by default. Building with purpose.**
-
-[Portfolio](https://www.novala.my.id) · [LinkedIn](https://www.linkedin.com/in/akhmad-noval-584025383) · [Repositories](https://github.com/noval110?tab=repositories) · [Email](mailto:novalahmadanur@gmail.com)
-
-</div>
+**Backend:** Go, Echo, FastAPI, REST APIs, JWT authentication<br/>
+**Frontend:** React, TypeScript, JavaScript, Tailwind CSS, Vite<br/>
+**Data and AI:** PostgreSQL, Supabase, Redis, Python, PyTorch<br/>
+**Infrastructure:** Docker, Nginx, RabbitMQ, GitHub Actions, Vercel
